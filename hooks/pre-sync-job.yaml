@@ -1,0 +1,15 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: db-migrate
+  argoproj.io/hook: PreSync
+  argoproj.io/hook-deletion-policy: BeforeHookCreation
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: db
+          image: alpine:3.20
+          command: ["/bin/sh", "-c", "sleep 5"]
