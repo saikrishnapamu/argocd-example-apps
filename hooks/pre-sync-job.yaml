@@ -2,8 +2,9 @@ apiVersion: batch/v1
 kind: Job
 metadata:
   name: db-migrate
-  argoproj.io/hook: PreSync
-  argoproj.io/hook-deletion-policy: BeforeHookCreation
+  annotations:
+    argoproj.io/hook: PreSync
+    argoproj.io/hook-deletion-policy: BeforeHookCreation
 spec:
   backoffLimit: 0
   template:
