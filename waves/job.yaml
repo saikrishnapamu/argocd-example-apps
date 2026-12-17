@@ -5,7 +5,7 @@ kind: Job
 metadata:
   name: waves-verify
   annotations:
-    argocd.argoproj.io/sync-wave: 1
+    argocd.argoproj.io/sync-wave: "1"
 spec:
   backoffLimit: 0
   template:
