@@ -5,7 +5,6 @@ metadata:
   namespace: argocd
   labels:
     app.kubernetes.io/name: argocd-cm
-    app.kibernetes.io/part-of: argocd
-
+    app.kubernetes.io/part-of: argocd
 data:
-  timeout.reconciliation: '60s'
+  timeout.reconciliation: 60s
