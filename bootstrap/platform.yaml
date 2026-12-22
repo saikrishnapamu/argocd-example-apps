@@ -1,0 +1,17 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: argocd-config
+
+spec:
+  project: platform
+  source:
+    repoURL: https://github.com/saikrishnapamu/argocd-example-apps.git
+    path: argocd-config
+    targetRevision: topic-11-projects
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd
+  syncPolicy:
+    syncOptions:
+      - ServerSideApply=true
